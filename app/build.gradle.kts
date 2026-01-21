@@ -6,6 +6,8 @@ plugins {
     //add this
     id("dagger.hilt.android.plugin")
     kotlin("kapt")
+    kotlin("plugin.serialization") version "1.9.10" // <-- add this line
+
 }
 
 android {
@@ -77,12 +79,13 @@ dependencies {
     kapt(libs.hilt.compiler)
     implementation(libs.hilt.navigation.compose)
 
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.6.0")
+
+
     // Room
-    implementation(libs.androidx.room.runtime)
-    kapt(libs.androidx.room.compiler)          // Annotation processor
-    implementation(libs.androidx.room.ktx)     // Coroutines & Kotlin extensions
-
-
+//    implementation(libs.androidx.room.runtime)  // Core Room runtime
+//    kapt(libs.androidx.room.compiler)           // Annotation processor for Room (generates DAO code)
+//    implementation(libs.androidx.room.ktx)     // Kotlin extensions, Flow & Coroutines support
 
 
 }
