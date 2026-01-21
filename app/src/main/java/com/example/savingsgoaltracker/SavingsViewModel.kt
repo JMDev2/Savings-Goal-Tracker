@@ -12,7 +12,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class SavingsViewModel @Inject constructor(
-    private val repository: SavingsRepository
+
 ) : ViewModel() {
 
 }

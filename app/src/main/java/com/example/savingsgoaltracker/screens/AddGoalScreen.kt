@@ -25,16 +25,13 @@ fun AddGoalScreen(navController: NavController, viewModel: GoalViewModel = hiltV
     var targetDate by remember { mutableStateOf("") }
     val context = LocalContext.current
 
-    // Save function inside composable
-    fun saveGoal(goal: SavingsGoal) {
-        val prefs = context.getSharedPreferences("savings_prefs", Context.MODE_PRIVATE)
-        val json = Json { encodeDefaults = true }
-        val goalJson = json.encodeToString(goal)
-        prefs.edit().putString("goal", goalJson).apply()
-    }
 
     Scaffold(
-        topBar = { TopAppBar(title = { Text("Add Your Goal") }) }
+        topBar = { TopAppBar(title = { Text("Add Your Goal") },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.primary,
+                titleContentColor = MaterialTheme.colorScheme.onPrimary
+            )) }
     ) { paddingValues ->
         Column(
             modifier = Modifier
@@ -70,7 +67,6 @@ fun AddGoalScreen(navController: NavController, viewModel: GoalViewModel = hiltV
                     val amount = targetAmount.toDoubleOrNull() ?: 0.0
                     val goal = SavingsGoal(goalName, amount, targetDate)
 
-                    // ✅ Save goal
                     viewModel.saveGoal(goal)
 
                     Toast.makeText(context, "Your goal is saved successfully!", Toast.LENGTH_SHORT).show()

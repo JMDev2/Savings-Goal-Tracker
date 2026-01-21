@@ -4,9 +4,11 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -21,12 +23,17 @@ class MainActivity : ComponentActivity() {
                 startDestination = "home_screen"
             ) {
                 composable("home_screen") {
-                    HomeScreen(navController) // Pass navController here
+                    HomeScreen(navController)
                 }
                 composable("add_goal_screen") {
-                    AddGoalScreen(
-                        navController
-                    )
+                    AddGoalScreen(navController)
+                }
+                composable(
+                    route = "goal_details_screen/{goalName}",
+                    arguments = listOf(navArgument("goalName") { type = NavType.StringType })
+                ) { backStackEntry ->
+                    val goalName = backStackEntry.arguments?.getString("goalName") ?: ""
+                    GoalDetailsScreen(navController, goalName)
                 }
             }
         }

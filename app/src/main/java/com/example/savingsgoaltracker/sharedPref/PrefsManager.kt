@@ -1,11 +1,7 @@
 package com.example.savingsgoaltracker.sharedPref
 
 import android.content.Context
-import android.content.SharedPreferences
-import androidx.core.content.edit
 import com.example.savingsgoaltracker.model.SavingsGoal
-import dagger.hilt.android.qualifiers.ApplicationContext
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.encodeToString
 
 import kotlinx.serialization.json.Json
@@ -29,8 +25,8 @@ class PrefsManager(private val context: Context) {
     }
 
     fun saveGoal(goal: SavingsGoal) {
-        val currentGoals = getAllGoals().toMutableList() // read existing
-        currentGoals.add(goal)                           // append new
-        saveAllGoals(currentGoals)                       // save full list
+        val currentGoals = getAllGoals().toMutableList()
+        currentGoals.add(goal)
+        saveAllGoals(currentGoals)
     }
 }

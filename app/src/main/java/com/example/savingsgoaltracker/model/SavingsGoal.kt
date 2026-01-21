@@ -6,5 +6,7 @@ import kotlinx.serialization.Serializable
 data class SavingsGoal(
     val name: String,
     val targetAmount: Double,
-    val targetDate: String
+    val targetDate: String,
+    val contributions: List<Contribution> = emptyList()
+
 )
