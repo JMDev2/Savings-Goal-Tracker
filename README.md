@@ -12,7 +12,7 @@ Track your savings goals, add contributions, and view progress. Built with **Kot
 4. Navigate screens:  
    - **Home:** View all goals.  
    - **Add Goal:** Add a new goal (name & amount mandatory).  
-   - **Goal Details:** Add contributions, see totals - Click on each goal to see the details and to contribute.
+   - **Goal Details:** Add contributions, track contributions, see totals - Click on each goal to see the details and to contribute.
 
 ---
 
