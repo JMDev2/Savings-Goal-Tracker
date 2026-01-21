@@ -17,7 +17,8 @@ hilt = "2.51"
 hiltCompose = "1.2.0"
 
 
-room = "2.5.2"
+
+#room = "2.5.2"
 
 
 [libraries]
@@ -37,11 +38,11 @@ androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit
 androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
 
 #room
-androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
-androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
-androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
-androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
-
+#androidx-room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+#androidx-room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+#androidx-room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+#androidx-room-testing = { module = "androidx.room:room-testing", version.ref = "room" }
+#
 
 # Coroutines
 coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
