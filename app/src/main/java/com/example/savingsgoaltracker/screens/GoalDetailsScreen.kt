@@ -19,6 +19,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
@@ -32,6 +33,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -77,6 +80,8 @@ fun GoalDetailsScreen(
         val totalSaved = goal.contributions.sumOf { it.amount }
         val remaining = goal.targetAmount - totalSaved
 
+
+
         Column(
             modifier = Modifier
                 .fillMaxSize()
@@ -86,6 +91,41 @@ fun GoalDetailsScreen(
             Text("Target Amount: ${goal.targetAmount}", style = MaterialTheme.typography.bodyLarge)
             Text("Total Saved: $totalSaved", style = MaterialTheme.typography.bodyLarge)
             Text("Remaining: $remaining", style = MaterialTheme.typography.bodyLarge)
+
+
+            val totalSaved = goal.contributions.sumOf { it.amount }
+            val progressPercent = if (goal.targetAmount > 0)
+                ((totalSaved / goal.targetAmount) * 100).coerceAtMost(100.0)
+            else 0.0
+
+            Text(
+                "Progress: ${"%.1f".format(progressPercent)}%",
+                style = MaterialTheme.typography.bodyLarge,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.primary
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            LinearProgressIndicator(
+                progress = (progressPercent / 100).toFloat(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(8.dp)
+            )
+
+            if (progressPercent >= 100) {
+                Spacer(modifier = Modifier.height(12.dp))
+
+                Text(
+                    text = "🎉 Congratulations! You have achieved your savings goal.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFF2E7D32), // Green success color
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+
 
             Spacer(modifier = Modifier.height(16.dp))
 
@@ -131,9 +171,22 @@ fun GoalDetailsScreen(
                             .fillMaxWidth()
                             .padding(vertical = 4.dp)
                     ) {
+
+                        val totalSaved = goal.contributions.sumOf { it.amount }
+                        val progressPercent = if (goal.targetAmount > 0)
+                            ((totalSaved / goal.targetAmount) * 100).coerceAtMost(100.0)
+                        else 0.0
+
                         Column(modifier = Modifier.padding(8.dp)) {
                             Text("Total Contribution: ${contrib.amount}", style = MaterialTheme.typography.bodyMedium)
                             Text("Date: ${if (contrib.date.isEmpty()) "No date" else contrib.date}", style = MaterialTheme.typography.bodyMedium)
+                            Text(
+                                text = "Progress: ${"%.1f".format(progressPercent)}%",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+
+                            Spacer(modifier = Modifier.height(4.dp))
+
                         }
                     }
                 }
